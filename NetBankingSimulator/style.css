@@ -1,0 +1,38 @@
+ body {
+            background-image: url("Assets/5250596.jpg");
+            background-attachment: fixed;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+        }
+
+#nav-bar{
+    background-color: #5f9962e5;
+}
+
+
+#list-tab{
+    border-radius: 15px;
+    margin-left: 0px;
+}
+#info-tabs{
+    padding-left: 0px;
+}
+
+
+
+
+/* Media Queries */
+@media screen and (max-width: 576px) {
+    body{
+        background-position: left;
+    }
+    #card-body{
+        position: relative;
+    }
+   img #profilePic{
+        border-radius: 5%;
+        margin: 0px;
+    }
+
+}

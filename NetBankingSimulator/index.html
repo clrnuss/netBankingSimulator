@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Banking Simulator</title>
+    <!--CSS-->
+    <link rel="stylesheet" href="style.css">
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body onload=fundsBalance()>
+    <div id="body" >
+        <!--Navbar-->
+        <nav class="navbar bg-body-tertiary" data-bs-theme="dark" id="nav-bar"  >
+            <div class="container-fluid">
+                <a class="navbar-brand">New Leaf Bank</a>
+                <div class="terms">
+                    <ul class="nav">
+                        <li class="nav-item">
+                            <a class="nav-link disabled" aria-current="page" href="#">Terms and Conditions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link disabled" aria-disabled="true">Our Offers</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="registeration">
+                    <ul class="nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Register</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#">Login</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!---->
+        <!--MAIN SECTION-->
+        <!--Left Banking Options Container-->
+        <div class="container mt-3" style="max-width: 540px;" data-bs-theme="dark">
+            <div class="row g-0">
+                <div class="col-md-4" id="info-tabs">
+                    <div class="list-group" id="list-tab" role="tablist">
+                        <a class="list-group-item list-group-item-secondary active" id="list-accountSummary-list"
+                            data-bs-toggle="list" href="#list-accountSummary" role="tab"
+                            aria-controls="list-accountSummary">Account Summary</a>
+                        <a class="list-group-item list-group-item-secondary" id="list-depositFunds-list"
+                            data-bs-toggle="list" href="#list-depositFunds" role="tab"
+                            aria-controls="list-depositFunds">Deposit Funds</a>
+                        <a class="list-group-item list-group-item-secondary" id="list-transferFunds-list"
+                            data-bs-toggle="list" href="#list-transferFunds" role="tab"
+                            aria-controls="list-transferFunds">Transfer Funds</a>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane fade show active" id="list-accountSummary" role="tabpanel"
+                            aria-labelledby="list-accountSummary-list">
+
+                            <div class="card mb-3" style="max-width: 540px;" id="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Account Number: 123456789<br>
+                                            Account Holder: John Smith</h5>
+                                            <p class="card-text" id="account-balance">
+                                            <span><h3>Checking: </h3>
+                                            <h3 id="checkingBalance"></h3></span>
+                                            <p>
+                                            <h3>Savings:</h3>
+                                            <h3 id="savingsBalance"></h3>
+                                            </p>
+                                            </p>
+                                            <!-- <p class="card-text"><small class="text-body-secondary"
+                                                    id="accountTimestamp">Last updated 3 mins
+                                                    ago</small></p> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="list-depositFunds" role="tabpanel"
+                            aria-labelledby="list-depositFunds-list">
+
+
+                            <div class="card mb-3" style="max-width: 540px;">
+                                <div class="row g-0">
+                                                                   
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Deposit Funds</h5>
+                                            <p class="card-text">This is where you put in number for dollars
+                                            <p><select id="depositRecipient" name="deposit">
+                                                    <option value="selectDeposit" disabled selected>Select Account
+                                                    </option>
+                                                    <option value="depositChecking" id="depositOption1">Checking
+                                                        Account: #123456789
+                                                    </option>
+                                                    <option value="depositSavings" id="depositOption2">Savings Account: #000000000
+                                                    </option>
+                                                </select></p>
+                                            <input type="number" id="depositAmount" placeholder="$0.00"><button
+                                                type="submit" id="depositButton" onclick="depositFunction()">Deposit</button>
+                                            </p>
+                                            <p class="card-text"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="list-transferFunds" role="tabpanel"
+                            aria-labelledby="list-transferFunds-list">
+                            <div class="card mb-3" style="max-width: 540px;">
+                                <div class="row g-0">
+
+                                    <div class="col-md-8">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Transfer Funds</h5>
+                                            <p><select id="transferRecipient" name="transfer">
+                                                    <option value="selectXfer" disabled selected>Select Recipient
+                                                    </option>
+                                                    <option value="transferOption1" id="transferOption1">Checking to
+                                                        Savings</option>
+                                                    <option value="transferOption2" id="transferOption2">Savings to
+                                                        Checking</option>
+                                                    <option value="transferOption3" id="transferOption3">Savings to Bob's Account</option>
+                                                    <option value="transferOption4" id="transferOption4">Checking to Bob's Account</option>
+                                                </select></p>
+                                            <input type="number" id="transferAmount" placeholder="$0.00"></input><button
+                                                type="submit" id="transferButton" onclick="transferFunction()">Transfer</button>
+                                            </p>
+                                            <p class="card-text"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!--Javascript-->
+        <script src="index.js"></script>
+        <!--Bootstrap & Popper-->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+            integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+            crossorigin="anonymous"></script>
+    </div>
+</body>
+
+</html>
+
+
+<!-- REQUIREMENTS-->
+<!--
+    - Account Balance
+    - Account Statement (Transacations)
+    - Transfers
+        - Transfer In/Out
+    -
+    -Turn balance red if negative
+    -
+
+
+
+
+
+ -->
